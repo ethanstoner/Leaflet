@@ -1,4 +1,4 @@
-import {LeafletMap, LatLng, Polyline, SVG, Point} from 'leaflet';
+import {LeafletMap, LatLng, LatLngBounds, Polyline, SVG, Point} from 'leaflet';
 import {createContainer, removeMapContainer} from '../../SpecHelper.js';
 
 const oneDecimalMoveTo = /^M-?\d+(\.\d)? -?\d+(\.\d)?L/;
@@ -166,6 +166,20 @@ describe('Polyline', () => {
 			expect(polyln.getCenter()).to.be.nearLatLng([40.551864181628666, 38.36684065813897]);
 		});
 
+	});
+
+	describe('#getBounds', () => {
+		it('returns bounds that can be extended without changing the polyline', () => {
+			const polyline = new Polyline([[1, 2], [3, 4]]);
+
+			polyline.getBounds().extend([50, 60]);
+
+			expect(polyline.getBounds()).to.eql(new LatLngBounds([1, 2], [3, 4]));
+		});
+
+		it('returns invalid bounds for an empty polyline', () => {
+			expect(new Polyline([]).getBounds().isValid()).to.be.false;
+		});
 	});
 
 	describe('#_defaultShape', () => {

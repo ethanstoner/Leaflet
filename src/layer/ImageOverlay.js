@@ -97,7 +97,7 @@ export class ImageOverlay extends Layer {
 
 		/** @type {S | string} */
 		this._url = url;
-		this._bounds = new LatLngBounds(bounds);
+		this._bounds = new LatLngBounds().extend(bounds);
 
 		Util.setOptions(this, options);
 
@@ -195,7 +195,7 @@ export class ImageOverlay extends Layer {
 	 * @param {LatLngBoundsExpression} bounds
 	 */
 	setBounds(bounds) {
-		this._bounds = new LatLngBounds(bounds);
+		this._bounds = new LatLngBounds().extend(bounds);
 
 		if (this._map) {
 			this._reset();
@@ -224,7 +224,7 @@ export class ImageOverlay extends Layer {
 
 	/** Get the bounds that this ImageOverlay covers. */
 	getBounds() {
-		return this._bounds;
+		return new LatLngBounds().extend(this._bounds);
 	}
 
 	/**

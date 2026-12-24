@@ -144,7 +144,8 @@ export class Polyline extends Path {
 
 	/** Returns the `LatLngBounds` of the path. */
 	getBounds() {
-		return this._bounds;
+		// a copy, so that extending it doesn't change the path
+		return new LatLngBounds().extend(this._bounds);
 	}
 
 	/**

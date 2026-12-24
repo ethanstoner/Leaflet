@@ -41,8 +41,22 @@ describe('ImageOverlay', () => {
 				[30, 40]
 			);
 			const overlay = new ImageOverlay().setBounds(bounds);
-			expect(overlay._bounds).to.equal(bounds);
+			expect(overlay._bounds).to.eql(bounds);
 		});
+	});
+
+	it('keeps its size when bounds passed to or returned by it are extended', () => {
+		const bounds = new LatLngBounds(imageBounds);
+		const overlay = new ImageOverlay('', bounds).addTo(map);
+		const width = overlay.getElement().style.width;
+
+		bounds.extend([55.8, 37.6]);
+		overlay.setBounds(overlay.getBounds());
+		overlay.getBounds().extend([55.8, 37.6]);
+		map.setZoom(7, {animate: false}).setZoom(6, {animate: false});
+
+		expect(overlay.getElement().style.width).to.equal(width);
+		expect(overlay.getBounds()).to.eql(new LatLngBounds(imageBounds));
 	});
 
 	describe('_image', () => {

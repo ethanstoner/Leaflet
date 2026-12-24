@@ -1,4 +1,4 @@
-import {Canvas, LineUtil, LeafletMap, Polygon, LatLng, Rectangle} from 'leaflet';
+import {Canvas, LineUtil, LeafletMap, Polygon, LatLng, LatLngBounds, Rectangle} from 'leaflet';
 import {createContainer, removeMapContainer} from '../../SpecHelper.js';
 
 describe('Rectangle', () => {
@@ -55,6 +55,17 @@ describe('Rectangle', () => {
 			]);
 			expect(rect.getLatLngs()).to.eql(rect._latlngs);
 		});
+	});
+
+	it('stays a rectangle when the bounds it was created from are extended', () => {
+		const bounds = new LatLngBounds([1, 2], [3, 4]);
+		const rect = new Rectangle(bounds);
+
+		bounds.extend([50, 60]);
+
+		expect(rect.getLatLngs()).to.eql([
+			[new LatLng([1, 2]), new LatLng([3, 2]), new LatLng([3, 4]), new LatLng([1, 4])]
+		]);
 	});
 
 	describe('#setBounds', () => {

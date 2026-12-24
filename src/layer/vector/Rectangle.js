@@ -44,7 +44,8 @@ export class Rectangle extends Polygon {
 
 /** @param {LatLngBoundsExpression} latLngBounds */
 function boundsToLatLngs(latLngBounds) {
-	latLngBounds = new LatLngBounds(latLngBounds);
+	// a copy, as the corners below would otherwise be shared with the given bounds
+	latLngBounds = new LatLngBounds().extend(latLngBounds);
 	return [
 		latLngBounds.getSouthWest(),
 		latLngBounds.getNorthWest(),
