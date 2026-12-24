@@ -1,4 +1,5 @@
-import {Marker, FeatureGroup, LayerGroup, LatLngBounds, TileLayer, Util} from 'leaflet';
+import {Marker, FeatureGroup, LayerGroup, LatLngBounds, LeafletMap, Rectangle, TileLayer, Util} from 'leaflet';
+import {createContainer, removeMapContainer} from '../SpecHelper.js';
 
 describe('FeatureGroup', () => {
 	describe('#_propagateEvent', () => {
@@ -85,6 +86,33 @@ describe('FeatureGroup', () => {
 
 			fg.removeLayer(Util.stamp(marker));
 			expect(fg.hasLayer(marker)).to.be.false;
+		});
+	});
+
+	describe('#bringToFront and #bringToBack', () => {
+		let container, map;
+
+		beforeEach(() => {
+			container = createContainer();
+			map = new LeafletMap(container, {center: [0, 0], zoom: 1});
+		});
+
+		afterEach(() => {
+			removeMapContainer(map, container);
+		});
+
+		it('keep the order of the layers in the group', () => {
+			const bounds = [[0, 0], [1, 1]];
+			const [a, b, c, d, other] = Array.from({length: 5}, () => new Rectangle(bounds).addTo(map));
+			const group = new FeatureGroup([a, b, new FeatureGroup([c, d])]).addTo(map);
+			const order = () => [...a.getElement().parentNode.children];
+			const elements = layers => layers.map(layer => layer.getElement());
+
+			group.bringToFront();
+			expect(order()).to.eql(elements([other, a, b, c, d]));
+
+			group.bringToBack();
+			expect(order()).to.eql(elements([a, b, c, d, other]));
 		});
 	});
 

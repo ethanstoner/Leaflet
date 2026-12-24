@@ -81,7 +81,8 @@ export class FeatureGroup extends LayerGroup {
 
 	/** Brings the layer group to the back of all other layers */
 	bringToBack() {
-		for (const layer of Object.values(this._layers)) {
+		// topmost first, so the layers keep their order within the group
+		for (const layer of Object.values(this._layers).reverse()) {
 			layer.bringToBack?.();
 		}
 		return this;
